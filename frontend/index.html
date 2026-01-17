@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyBlog – Simple Blogging Platform</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header class="header">
+        <div class="logo">MyBlog</div>
+        <nav class="nav">
+            <a href="#editor">Write</a>
+            <a href="#posts">Posts</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Editor Section -->
+        <section id="editor" class="editor">
+            <h1>Create a New Post</h1>
+            <form id="postForm">
+                <div class="form-group">
+                    <label for="postTitle">Title</label>
+                    <input type="text" id="postTitle" placeholder="Enter post title" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="postAuthor">Author</label>
+                    <input type="text" id="postAuthor" placeholder="Your name" />
+                </div>
+
+                <div class="form-group">
+                    <label for="postContent">Content</label>
+                    <textarea id="postContent" rows="6" placeholder="Write your blog content here..." required></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="saveBtn">Publish Post</button>
+                    <button type="button" id="clearBtn" class="secondary">Clear</button>
+                </div>
+
+                <!-- Hidden field for edit mode -->
+                <input type="hidden" id="editId" value="" />
+            </form>
+        </section>
+
+        <!-- Posts List Section -->
+        <section id="posts" class="posts-section">
+            <div class="posts-header">
+                <h2>All Posts</h2>
+                <div class="filter-group">
+                    <input type="text" id="searchInput" placeholder="Search by title..." />
+                </div>
+            </div>
+
+            <div id="postsContainer" class="posts-container">
+                <!-- Posts will be rendered here dynamically -->
+            </div>
+
+            <p id="emptyState" class="empty-state">No posts yet. Start by writing your first blog post above!</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Simple Blogging Platform using HTML, CSS & JavaScript with localStorage.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
